@@ -224,3 +224,13 @@ Recheck:
 - Review Configuration Health and use Contexts/Dungeons navigation to repair broken references.
 - Inspect the copied event history after changes.
 - Repeat Lair and completed-Delve transitions in the live client before publication.
+
+## 2.2.1 / Retail 12.1.7 live smoke check
+
+1. Install the 2.2.1 package and verify it is not listed as out of date.
+2. Log in, open `/lpilot`, and confirm settings/mappings remain after `/reload`.
+3. Enter a normal Delve, wait out of combat for the talent-switch bar, complete it, collect rewards, and leave. Confirm Delve -> World behavior.
+4. Enter a Raid/Lair and verify the Raid rule and, if configured, encounter-based Loot Spec.
+5. Check one Dungeon/PvP transition and NOTIFY/OFF behavior.
+6. If testing a Labyrinth, collect `/lpilot status`, `/lpilot why` and `/lpilot log` at entry, reward phase and exit; do not mark it supported from the ordinary-Delve mock tests.
+7. Talebound automation is not supported/validated by this compatibility-only package. This is documentation of scope, not a newly implemented runtime mode block.

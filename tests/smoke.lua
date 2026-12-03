@@ -1203,4 +1203,4 @@ LoadoutPilotDB.specBindings.world = { specID = 999, name = "Changed" }
 local restored, restoredMessage = addon:RestoreConfiguration()
 assert(restored and restoredMessage and LoadoutPilotDB.specBindings.world.specID ~= 999, "backup restore failed")
 
-print("Smoke test passed: Loadout Pilot 2.2.0 UI/health checks plus 2.0.2 regression coverage including Lair-to-Raid detection, completed-Delve reward-phase retention, unified dungeon overrides, raid boss Loot Spec rules, AUTO/NOTIFY/OFF, role safety, import/export, combat queues, loot restoration, and PvP exit recovery.")
+print("Smoke test passed: Loadout Pilot " .. LP.Data.version .. " UI/health checks plus 2.0.2 regression coverage including Lair-to-Raid detection, completed-Delve reward-phase retention, unified dungeon overrides, raid boss Loot Spec rules, AUTO/NOTIFY/OFF, role safety, import/export, combat queues, loot restoration, and PvP exit recovery.")

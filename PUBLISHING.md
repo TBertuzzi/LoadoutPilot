@@ -1,20 +1,20 @@
-# Publishing Loadout Pilot 2.2.0
+# Publishing Loadout Pilot 2.2.1
 
-The runtime is the same build approved after in-game user testing on October 7, 2026.
+Target: WoW Retail 12.1.7 / Interface 120107. SavedVariables schema 5.
 
 ## CurseForge
 
-Upload `LoadoutPilot-v2.2.0-CurseForge.zip` as **Release**. Use `RELEASE_NOTES_v2.2.0.md` as the changelog. The ZIP has one top-level `LoadoutPilot` directory.
+Upload `LoadoutPilot-v2.2.1-CurseForge.zip` as **Release**, select game version **12.1.7**, and paste `RELEASE_NOTES_v2.2.1.md` as the changelog. The ZIP contains one top-level `LoadoutPilot` directory.
 
-## Source
+## GitHub
 
-The source archive includes validation scripts, mocked API tests, documentation and packaging workflows. Suggested tag: `v2.2.0`.
+Extract `LoadoutPilot-v2.2.1-Source.zip` and copy the contents of its `LoadoutPilot-v2.2.1` folder into the repository root.
 
-## Validation
+Suggested tag: `v2.2.1`.
+Suggested commit: `Release Loadout Pilot 2.2.1 with WoW 12.1.7 compatibility`.
 
-```bash
-python3 scripts/validate.py
-texlua tests/smoke.lua .
-```
+The source includes the release workflow, `.pkgmeta`, package scripts, tests and documentation. No repository or CurseForge publication was performed during packaging.
 
-See `VALIDATION_REPORT.md` for local checks and the live-test approval, and `TESTING.md` for the regression checklist.
+## Validation record
+
+Local syntax, static and mocked regression checks passed. See `VALIDATION_REPORT.md` for their scope. The user approved distribution on December 3, 2026; that approval does not assert that every live-client scenario was tested. Labyrinth and Talebound remain unvalidated. `TESTING.md` retains the regression checklist for future reports.

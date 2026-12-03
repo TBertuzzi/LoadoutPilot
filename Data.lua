@@ -2,8 +2,8 @@ local ADDON_NAME, LP = ...
 LP.Data = LP.Data or {}
 local Data = LP.Data
 
-Data.version = "2.2.0"
-Data.interface = 120100
+Data.version = "2.2.1"
+Data.interface = 120107
 Data.schema = 5
 
 Data.contextOrder = {

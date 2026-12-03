@@ -80,8 +80,8 @@ Loadout Pilot does not include raid/dungeon loot tables, calculate BiS, or choos
 ## Compatibility
 
 - World of Warcraft Retail
-- Midnight 12.1.0
-- Interface 120100
+- Midnight 12.1.7
+- Interface 120107
 
 ## Feedback
 

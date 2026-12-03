@@ -1,30 +1,48 @@
-# Validation report — Loadout Pilot 2.2.0 Release
+# Validation report — Loadout Pilot 2.2.1
 
-Date: 2026-10-07
-Source: user-provided `LoadoutPilot-main.zip` (2.1.0 baseline). No repository was modified.
-Target: WoW Retail / Interface 120100. SavedVariables schema 5.
+Date: 2026-12-03
+Target: World of Warcraft Retail 12.1.7, Interface 120107.
+Baseline: LoadoutPilot-v2.2.0-Release-Source.zip, recovered from the previously delivered release.
 
-## Completed locally
+## Scope
+
+Compatibility metadata, documentation and validator update. Core.lua, Localization.lua and media are byte-identical to the 2.2.0 release. Data.lua changes only version and interface. SavedVariables schema remains 5. No switching timers, context rules, import format or Blizzard action paths changed.
+
+Core.lua SHA-256: `c6e79e5cd6c55980d66e9f8630885ebe7ae02f4a558e51a13b212716995f853f`
+
+## Local checks completed
 
 | Check | Result |
 | --- | --- |
-| Lua syntax (`texluac -p` for Localization, Data, Core and smoke harness) | PASS |
-| Repository static validation (`python3 scripts/validate.py`) | PASS |
-| Mocked WoW API regression suite (`texlua tests/smoke.lua .`) | PASS |
-| Existing Delve reward-phase and Lair-to-Raid transitions | PASS in mock |
-| Dungeon and boss overrides, role protection, AUTO/NOTIFY/OFF, combat queues, PvP recovery | PASS in mock |
-| Read-only preview, cross-class/invalid rejection, changed-rule diff, confirmation reset | PASS in mock |
-| Automatic pre-import backup and restoration | PASS in mock |
-| Forbidden combat automation API checks | PASS |
+| Repository static validator | PASS |
+| Lua syntax for Localization, Data, Core and smoke harness | PASS |
+| Mocked WoW API smoke/regression suite | PASS |
+| Core, localization and media byte comparison against 2.2.0 | PASS |
+| Release ZIP single LoadoutPilot root and TOC file references | PASS |
+| Release/source ZIP integrity and packaged-byte comparison | PASS |
 
-## Packaging
+The unchanged mock scenarios cover normal contexts, completed-Delve reward-phase retention, Lair-to-Raid and exit behavior, dungeon overrides, encounter Loot Spec rules, AUTO/NOTIFY/OFF, assigned-role protection, combat queues, import preview/confirmation and backup restoration. They simulate the game and do not test a live 12.1.7 client.
 
-- The release ZIP contains one `LoadoutPilot/` root with TOC, Lua files, media, changelog and license.
-- Source contains tests, scripts, documentation and the release notes, without repository history or transient build files.
-- Version metadata is 2.2.0 in TOC, Data and validator; schema is unchanged.
+## API inspection
 
-## Live-client approval
+The public mirror of Blizzard-generated client API documentation was inspected on 2026-12-03. The talents document still includes CanEditTalents, LoadConfig, SwitchToLoadoutByIndex, GetConfigIDsBySpecID and GetLastSelectedSavedConfigID; specialization includes SetSpecialization; Delves UI includes IsInLair and HasActiveDelve. Presence checks are not a complete API diff or proof that every secure action succeeds live. Equipment-set documentation was not recovered in this inspection; equipment behavior is covered only by the existing mocked suite here.
 
-The user reported extensive in-game testing and approved release on October 7, 2026. The captured Delve test recorded the detected context at 20:51:00 and talent completion at 20:51:06; the user confirmed the talent-switch bar appeared immediately. The subsequent World restoration was recorded at 20:51:27 after context detection at 20:51:22. The longer earlier Delve interval involved combat according to the user.
+Sources:
+- https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/ClassTalentsDocumentation.lua
+- https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/SpecializationInfoDocumentation.lua
+- https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/DelvesUIDocumentation.lua
+- https://news.blizzard.com/en-us/article/24317868/midnight-echoes-of-the-worldcore-content-update-notes
 
-No runtime timing changes were introduced during release packaging. The Core, Data, Localization and media bytes match Test r1. Automated tests are mocked; user approval does not constitute exhaustive certification of every game state. These files are packaged for distribution and have not been uploaded to CurseForge or a repository by this session.
+## Live checks still required
+
+1. Login, `/lpilot`, persisted settings after `/reload` and no Lua errors on 12.1.7.
+2. Normal Delve entry, talent bar completion outside combat, reward phase and World restoration.
+3. Raid/Lair transitions, one encounter Loot Spec override, Dungeon and PvP transitions.
+4. Labyrinth classification remains unverified. This update does not add or certify it.
+5. Talebound automation is not supported/validated by this update. No new Talebound runtime guard or context was implemented.
+
+The user's October approval applied to 2.2.0; it is not carried forward as live approval of patch 12.1.7. No publication, repository modification or player configuration reset was performed.
+
+## Distribution approval
+
+On December 3, 2026 the user requested the final CurseForge package, release notes and GitHub source for distribution. The finalization changes only release documentation; TOC, Data, Core, Localization and media match the previously delivered local-test 2.2.1 package byte for byte. Prior automated validation results remain applicable. No additional specific in-game test outcomes were supplied with this approval.

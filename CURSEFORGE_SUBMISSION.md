@@ -1,8 +1,8 @@
-# CurseForge Submission - Loadout Pilot 2.2.0
+# CurseForge Submission - Loadout Pilot 2.2.1
 
 ## Display name
 
-Loadout Pilot 2.2.0
+Loadout Pilot 2.2.1
 
 ## Release type
 
@@ -25,10 +25,10 @@ Avoid Plugins unless CurseForge is using that category in a broader sense; Loado
 
 ## Upload file
 
-Use `LoadoutPilot-v2.2.0-CurseForge.zip`. The archive contains exactly one top-level `LoadoutPilot` folder.
+Use `LoadoutPilot-v2.2.1-CurseForge.zip`. The archive contains exactly one top-level `LoadoutPilot` folder.
 
 ## Compatibility
 
 - Retail
-- Midnight 12.2.0
-- Interface 120100
+- Midnight 12.2.1
+- Interface 120107

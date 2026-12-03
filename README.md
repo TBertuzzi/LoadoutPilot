@@ -1,4 +1,6 @@
-# Loadout Pilot 2.2.0
+# Loadout Pilot 2.2.1
+
+Compatibility update for WoW Retail 12.1.7 (Interface 120107). See [2.2.1 release notes](RELEASE_NOTES_v2.2.1.md).
 
 For the 2.2.0 diagnostics, import preview, backup and restore workflow, see [release notes](RELEASE_NOTES_v2.2.0.md).
 
@@ -1157,8 +1159,8 @@ The 2.0 rules system also preserves the important behavior introduced during the
 # Compatibility
 
 - **World of Warcraft Retail**
-- **Midnight 12.1.0**
-- **Interface 120100**
+- **Midnight 12.1.7**
+- **Interface 120107**
 
 Loadout Pilot is designed for the Retail client.
 

@@ -3,14 +3,14 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.2.0"
-INTERFACE = "120100"
+VERSION = "2.2.1"
+INTERFACE = "120107"
 SCHEMA = 5
 REQUIRED = [
     "LoadoutPilot.toc", "Localization.lua", "Data.lua", "Core.lua",
     "README.md", "CHANGELOG.md", "LICENSE", "TESTING.md",
     "CURSEFORGE_DESCRIPTION.md", "CURSEFORGE_SUBMISSION.md", "PUBLISHING.md",
-    "SUPPORT.md", "RELEASE_NOTES_v2.2.0.md",
+    "SUPPORT.md", "RELEASE_NOTES_v2.2.1.md",
     "Media/MinimapIcon.tga",
 ]
 
@@ -32,6 +32,7 @@ data = (ROOT / "Data.lua").read_text(encoding="utf-8")
 for expected in (
     f'Data.version = "{VERSION}"',
     f"Data.schema = {SCHEMA}",
+    f"Data.interface = {INTERFACE}",
 ):
     if expected not in data:
         errors.append(f"Data.lua missing: {expected}")
@@ -191,7 +192,7 @@ for forbidden in (
     if forbidden in core:
         errors.append(f"Combat automation API must not be used: {forbidden}")
 
-for rel in ("README.md", "CURSEFORGE_DESCRIPTION.md", "SUPPORT.md", "RELEASE_NOTES_v2.2.0.md"):
+for rel in ("README.md", "CURSEFORGE_DESCRIPTION.md", "SUPPORT.md", "RELEASE_NOTES_v2.2.1.md"):
     path = ROOT / rel
     if path.is_file() and "buymeacoffee.com/bertuzzi" not in path.read_text(encoding="utf-8"):
         errors.append(f"Support link missing from {rel}")
@@ -204,4 +205,4 @@ if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
 
-print("Static validation passed for Loadout Pilot 2.2.0.")
+print("Static validation passed for Loadout Pilot 2.2.1.")

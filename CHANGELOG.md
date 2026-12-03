@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1 - 2026-12-03
+
+- Updated Retail compatibility metadata to WoW 12.1.7 (Interface 120107).
+- Updated package validation and publishing documentation for 12.1.7.
+- Preserved the 2.2.0 switching logic, timing, context rules and schema 5.
+- Labyrinth behavior and Talebound support are not validated by this update.
+
 ## 2.2.0 - 2026-10-07
 
 - Added effective rule and switch diagnostics, with `/lpilot why`.
